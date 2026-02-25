@@ -1,0 +1,65 @@
+React → Library
+react-dom → Library (for web rendering)
+react-native → Framework (for mobile apps)
+
+For installing react library in local system 
+
+Way 1 : (Time taking & bulky) - A Library
+
+Step 1 : Open vs code..run this in terminal..npx create-react-app file name..it takes time to install 
+Step 2 : after installation you get bundle of different files..run ls in terminal to check pakage.json file exist?
+Step 3 : If pakage.json file exist then run cmd as npm run start..to get build folder run as npm run build -> to convert js to react 
+note : if npm run start not working then use this 
+node .\node_modules\react-scripts\bin\react-scripts.js start
+
+
+Way 2 : Vite - A Framework
+
+Step 1 : Open vs code..run this in terminal..npm create vite@latest..Enter project name..select framework..select react..select variant..js..Done 
+Step 2 : after installation you get bundle of different files..run ls in terminal to check pakage.json file exist?
+Step 3 : Since we didnt get our node module so run npm install in 02vitereact folder..installation starts takes time lesser then way 1 
+Step 4 : now run project..npm run dev..done
+note : if npm run dev not working then use this 
+node .\node_modules\vite\bin\vite.js dev
+
+
+
+Following way 1..
+Most of work done under src file..Open src..remove unneccessary files
+setupTests.js
+reportWebVitals.js
+logo.svg
+Apptest.js
+App.css
+index.css
+remove all..
+
+we left with 2 file 
+App.js
+index.js
+remove unneccessary imports 
+In App.js inside function App() inside return just keep <h1>Hello World</h1> keep export default App; done 
+
+Now run npm run start 
+
+A page appear with Hello World
+
+
+
+
+Following way 2..
+Most of work done under src file..Open src..remove unneccessary files
+assets folder
+App.css
+index.css
+remove all..
+
+we left with 2 file 
+App.jsx
+main.jsx
+remove unneccessary imports
+In App.jsx inside function App() inside return just keep <h1>Hello World</h1> keep export default App; done 
+
+Now run npm run dev 
+
+A page appear with Hello World

@@ -1,0 +1,124 @@
+Best source for reference : https://github.com/acdlite/react-fiber-architecture
+
+1. Virtual DOM (Concept)
+
+React doesn’t update the real DOM directly.
+It creates a lightweight in-memory tree called the Virtual DOM.
+Whenever state changes, React creates a new Virtual DOM tree.
+Then React compares it with the old tree → only updates what changed.
+
+📌 Why?
+Real DOM updates are slow; Virtual DOM diffing is fast.
+
+
+
+2. Reconciliation Algorithm
+
+Reconciliation = React’s diffing algorithm that decides:
+
+Which nodes changed
+Which components to update
+Which DOM elements to insert, change or delete
+
+Key rules:
+
+Different component types → React replaces entire subtree
+Lists use keys (must be unique & stable)
+
+📌 Purpose:
+Make UI updates efficient while feeling like the whole app re-rendered.
+
+
+
+3. React Fiber Architecture
+
+Fiber is the new engine inside React that improves the reconciliation process.
+
+🚀 Why Fiber was created?
+
+To support modern UI requirements:
+
+animations
+gestures
+complex layouts
+smooth interactions
+
+🎯 Fiber's Core Goals
+
+Fiber allows React to:
+
+break rendering into small units of work
+pause rendering
+resume rendering later
+cancel work that’s no longer needed
+prioritize urgent updates (e.g., a button click)
+run slow updates in the background
+
+🔥 In simple words:
+
+Fiber is React’s brain that decides “what to update first” and “when to update it."
+
+🧱 What is a Fiber?
+
+A Fiber = a unit of work = a virtual stack frame
+React re-implements the call stack manually so it can:
+
+interrupt rendering
+avoid blocking animations
+schedule work based on priority
+This is the key idea behind Concurrent Rendering.
+
+
+
+
+4. Scheduling (Very Important)
+
+Scheduling = deciding when some work should run.
+
+Not all updates are equal:
+
+A user typing → high priority
+Loading new data in background → low priority
+
+Fiber allows React to:
+
+delay non-important updates
+batch similar updates
+avoid dropping animation frames
+keep UI responsive
+
+React uses browser APIs like:
+
+requestAnimationFrame → high priority work
+requestIdleCallback → low priority work
+
+
+
+
+5. createRoot()
+
+The newer createRoot() API:
+
+Creates a root Fiber node
+Enables Concurrent Mode
+
+Allows React to do:
+interruptible rendering
+smoother UI updates
+better scheduling
+
+📌 Old render() does not support these features.
+
+
+
+6. Hydration
+
+Hydration happens in Server-Side Rendering (SSR):
+
+HTML is generated on server (without interactivity)
+Browser loads the page → plain HTML
+Then React loads JS and attaches event listeners
+
+➡ Hydration = React making server-rendered HTML interactive.
+
+Not just “adding JS,” but connecting React to existing HTML without re-rendering it.

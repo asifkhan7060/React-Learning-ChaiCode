@@ -1,0 +1,52 @@
+https://github.com/hiteshchoudhary/chai-aur-react
+
+Why to learn React ?
+→ hype, job, trend, build UI
+→ makes easy to manage & build complex front end
+
+When should I learn React ?
+→ After mastering JS
+→ most project dont need react in initial phase
+
+Why react was created
+→ Ghost message Problem in Facebook 
+No consistency in UI
+
+state → JS & UI → DOM
+First React User : Khan Academy then Unsplash
+
+Don't learn React if :
+→ you don't know how JS works OR DOM works
+
+React Learning Process
+1 → go in-depth
+ Babel, fibre, Virtual DOM
+ diff algo, hydration
+OR
+2 → by making projects (one topic at a time)
+ Todo, calculator, Github API,
+
+React is a Library
+→ framework(rule based) VS Library
+
+Topics to learn
+→ core of React (state or UI manipulation, JSX)
+→ component Reusability
+→ Reusing of component (props)
+→ How to propagate change (hooks)
+
+Additional Addon to React
+→ Router (React don't have Router)
+→ state management (React don't have state management)
+ → Redux, Redux toolkit, zustand, context API
+→ class based component
+ → legacy code (crying face)
+→ BAAS Apps
+ → social media clone, e-commerce App ......
+
+After React
+→ React is not a complete solution in most case
+ → no seo, browser Render JS, no routing
+→ Framework
+ Next JS, Gatsby, Remix
+
